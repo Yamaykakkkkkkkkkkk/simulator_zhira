@@ -7,7 +7,7 @@ from aiogram.types import Message
 from .. import data, services
 from ..filters import TextEquals
 from ..keyboards import main_kb
-from ..utils import answer_media, card_image, fmt, remaining_str, utcnow
+from ..utils import answer_media, card_image, download_avatar, fmt, remaining_str, utcnow
 
 router = Router()
 
@@ -68,6 +68,8 @@ async def open_card(message: Message, session):
     if achievements:
         text += "\n\n🏆 Новые достижения:\n" + "\n".join(achievements)
     if len(text) <= 1024:
-        await message.answer_photo(card_image(card), caption=text, parse_mode="HTML")
+        avatar = await download_avatar(message.bot, message.from_user)
+        shot = card_image(card, avatar=avatar, username=user.username or str(user.id))
+        await message.answer_photo(shot, caption=text, parse_mode="HTML")
     else:
         await message.answer(text, parse_mode="HTML")

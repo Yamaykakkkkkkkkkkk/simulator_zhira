@@ -13,3 +13,4 @@ venv/
 *.db
 *.sqlite
 *.sqlite3
+preview/
