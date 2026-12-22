@@ -29,5 +29,5 @@ jobs:
 
       - name: Check configuration and database
         env:
-          DATABASE_URL: sqlite+aiosqlite:///:memory:
+          DATABASE_URL: "sqlite+aiosqlite:///:memory:"
         run: python bot.py --check
