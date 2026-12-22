@@ -810,8 +810,10 @@ def _card_plan(card, w: int, spec: dict, defects) -> dict:
     title_lines = wrap(card.name, 19)[:2]
     title_style = spec["title"]
     title_size = 64 if title_style == "tech" else 60
-    while title_size > 32 and max(_text_w(probe, ln, _font(title_size, title_style), 2)
-                                 for ln in title_lines) > w - pad * 2:
+    # Заголовок должен помещаться внутри безопасной зоны рамки, а не по всей ширине карточки.
+    title_max_width = w - 2 * (pad + FRAME_PAD)
+    while title_size > 28 and max(_text_w(probe, ln, _font(title_size, title_style), 2)
+                                 for ln in title_lines) > title_max_width:
         title_size -= 2
     title_font = _font(title_size, title_style)
     line_h = int(title_size * 1.14)
